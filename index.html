@@ -50,13 +50,4 @@ function loop(){requestAnimationFrame(loop);
 if(keys.gas||keys.ArrowUp)speed=Math.min(speed+.15,28);
 else speed=Math.max(speed-.08,0);
 if(keys.brake||keys.ArrowDown)speed=Math.max(speed-.4,0);
-const alvo=(keys.grau||keys[' '])&&speed>3?.65:0;
-grau+=(alvo-grau)*.07;bike.rotation.x=grau;bike.position.y=Math.sin(grau)*.9;
-tex.offset.y+=speed*.004;
-for(const c of casas){c.position.z+=speed*.016;if(c.position.z>15)c.position.z-=320;}
-bike.position.x=Math.sin(performance.now()*.0004)*0; // reta por enquanto
-cam.position.set(2.6,2.2,5.5);cam.lookAt(0,1,-4);
-document.getElementById('hud').textContent=Math.round(speed*4)+' km/h'+(grau>.4?'  GRAU! 🔥':'');
-ren.render(scene,cam);}
-loop();
-</script></body></html>
+const alvo=(keys.grau||keys[
